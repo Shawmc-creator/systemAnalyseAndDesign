@@ -7,7 +7,7 @@ try{
  const {BUILD}=require('../src/v2/release');
  const html=fs.readFileSync(path.join(root,'public/v2/index.html'),'utf8');
  for(const match of html.matchAll(/(?:src|href)="\/(\w[\w.-]*)"/g))if(!fs.existsSync(path.join(root,'public/v2',match[1])))throw new Error('缺少网页资源：'+match[1]);
- for(const file of ['00-老师使用说明.md','01-需求文档/牙科诊所管理系统-需求文档.pdf','01-需求文档/牙科诊所管理系统-需求文档.tex','01-一键启动系统.cmd','05-体验支付医保演示.cmd','07-启动连锁演示.cmd','08-启动实时日期演示.cmd','04-测试与验收/第一版主业务操作指引.md'])if(!fs.existsSync(path.join(delivery,file)))throw new Error('缺少交付文件：'+file);
+ for(const file of ['00-项目使用指南.md','01-需求文档/牙科诊所管理系统-需求文档.pdf','01-需求文档/牙科诊所管理系统-需求文档.tex','01-一键启动系统.cmd','05-体验支付医保演示.cmd','07-启动连锁演示.cmd','08-启动实时日期演示.cmd','04-测试与验收/第一版主业务操作指引.md'])if(!fs.existsSync(path.join(delivery,file)))throw new Error('缺少交付文件：'+file);
  for(const file of ['scripts/start-chain-demo.js','scripts/serve-chain-persistent-demo.js','scripts/serve-chain-live-demo.js','public/chain-demo/chain-demo.html','public/chain-demo/chain-demo.js','public/chain-demo/chain-demo.css','public/v2/styles.css'])if(!fs.existsSync(path.join(root,file)))throw new Error('缺少连锁演示文件：'+file);
  const {createChainDemo}=require('../src/v2/chain-demo-server');
  const chain=createChainDemo();

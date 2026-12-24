@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="青禾牙科项目的交互演示。体验从患者预约到门店前台登记到诊的流程。">
+  <meta name="theme-color" content="#064b3e">
+  <title>青禾牙科 · 预约流程演示</title>
+  <link rel="icon" href="./qinghe.png">
+  <link rel="stylesheet" href="./site.css">
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="青禾牙科演示首页">
+        <img src="./qinghe.png" alt="" width="42" height="42">
+        <span>青禾牙科<small>诊所管理系统</small></span>
+      </a>
+      <nav aria-label="页面导航">
+        <a href="#appointment">患者预约</a>
+        <a href="#reception">前台工作台</a>
+        <a href="https://github.com/Shawmc-creator/systemAnalyseAndDesign">项目仓库</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">从预约到到诊</h1>
+        <p>选一家门店，预约一次口腔检查。然后切换到前台，查看预约并登记到诊。</p>
+      </div>
+      <ol class="journey" aria-label="预约流程">
+        <li>选择号源</li><li>确认预约</li><li>前台到诊</li>
+      </ol>
+    </section>
+
+    <div class="desk">
+      <section class="panel" id="appointment" aria-labelledby="appointment-title">
+        <header class="panel-title">
+          <h2 id="appointment-title">患者预约</h2>
+          <p>以演示患者「林小满」体验三家门店的预约流程。</p>
+        </header>
+        <form id="booking-form">
+          <fieldset>
+            <legend>选择门店</legend>
+            <div id="branches" class="branches"></div>
+          </fieldset>
+          <fieldset>
+            <legend>选择日期 <small>北京时间</small></legend>
+            <div id="days" class="days"></div>
+          </fieldset>
+          <fieldset>
+            <legend>选择时段</legend>
+            <div id="times" class="times"></div>
+          </fieldset>
+          <label for="reason" class="field-label">就诊目的</label>
+          <select id="reason" required>
+            <option>口腔检查</option>
+            <option>洁牙咨询</option>
+            <option>复诊咨询</option>
+            <option>牙痛检查</option>
+            <option>正畸咨询</option>
+            <option>修复咨询</option>
+          </select>
+          <button class="primary" id="submit" type="submit" disabled>确认预约</button>
+          <noscript>请启用 JavaScript 以体验预约流程。</noscript>
+        </form>
+      </section>
+
+      <section class="panel records" id="reception" aria-labelledby="records-title">
+        <header class="panel-title">
+          <h2 id="records-title">预约工作台</h2>
+          <p>预约提交后，在这里查看状态或切换到前台。</p>
+        </header>
+        <div class="modes" aria-label="工作台视图">
+          <button id="patient-view" type="button" aria-pressed="true">我的预约</button>
+          <button id="desk-view" type="button" aria-pressed="false">门店前台</button>
+        </div>
+        <div id="desk-controls" hidden>
+          <label for="desk-branch" class="field-label">前台门店</label>
+          <select id="desk-branch"></select>
+        </div>
+        <div id="record-list"></div>
+      </section>
+    </div>
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <footer class="site-footer">
+      <p>演示使用虚构资料，预约记录保存在当前浏览器。</p>
+      <a href="https://github.com/Shawmc-creator/systemAnalyseAndDesign">Shawmc-creator · 个人项目</a>
+    </footer>
+  </main>
+</body>
+</html>
