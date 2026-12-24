@@ -4,9 +4,14 @@
 
 ## 在线演示
 
-[打开网页演示](https://shawmc-creator.github.io/systemAnalyseAndDesign/)
+**[直接打开网页版演示](https://shawmc-creator.github.io/systemAnalyseAndDesign/)**
 
-打开链接即可选门店、预约、取消，并在门店前台登记到诊。演示由 GitHub Pages 托管，无需安装软件或部署服务器。预约记录保存在当前浏览器。
+演示已通过 GitHub Pages 公开发布，无需登录或安装软件。
+
+1. 选择门店、日期和时段，点击「确认预约」。
+2. 在「我的预约」查看或取消预约，也可切换到「门店前台」查看同一条预约并登记到诊。
+
+演示使用虚构数据，预约记录保存在当前浏览器。
 
 ## 本地启动
 
